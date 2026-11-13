@@ -1,0 +1,3 @@
+# Start Here — Coding Agent Bootstrap
+
+You are working on Medical Hub. Before modifying code, read `AGENT_EXECUTION_LIFECYCLE.md` and `agent/AGENT_WORKING_AGREEMENT.md`. Recover state from `PROJECT_STATE.md`. Select one dependency-ready task from `ROADMAP.md`, then open its canonical file under `roadmap/tasks/`. Work only in the independent repository named in that task. Follow the task acceptance criteria, service boundaries, security rules and tests. Update the task frontmatter/body, run `python3 scripts/render_roadmap.py`, update `PROJECT_STATE.md`, and provide the required handoff. Do not use a monorepo. Do not introduce real family medical records until security and restore gates pass.
