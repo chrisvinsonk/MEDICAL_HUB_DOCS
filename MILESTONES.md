@@ -2,101 +2,103 @@
 
 A milestone is complete only when its tasks are evidence-backed and its exit gate passes.
 
+> **Reconciliation (2026-11-14):** task checkboxes below reflect `status` in `roadmap/tasks/*.md` (canonical). For M0/M1, task completion is **documented but not fully verified** in this workspace; exit gates remain **pending** until evidence-backed review is recorded in `PROJECT_STATE.md` and relevant task files.
+
 ## M0 — Product & Architecture Foundation
 
-Task range: FHR-001–FHR-010 (10 tasks).
+Task range: FHR-001–FHR-010 (10 tasks). **Tasks marked done in tracker:** 10/10. **Exit gate:** pending/unverified.
 
-- [ ] [FHR-001 — Confirm product scope and non-goals](roadmap/tasks/FHR-001.md)
-- [ ] [FHR-002 — Confirm service boundaries and ownership](roadmap/tasks/FHR-002.md)
-- [ ] [FHR-003 — Confirm hosting hardware and operating constraints](roadmap/tasks/FHR-003.md)
-- [ ] [FHR-004 — Create architecture decision records (ADRs)](roadmap/tasks/FHR-004.md)
-- [ ] [FHR-005 — Define data classification and threat model](roadmap/tasks/FHR-005.md)
-- [ ] [FHR-006 — Define repository strategy](roadmap/tasks/FHR-006.md)
-- [ ] [FHR-007 — Define API and event contract conventions](roadmap/tasks/FHR-007.md)
-- [ ] [FHR-008 — Choose local container runtime](roadmap/tasks/FHR-008.md)
-- [ ] [FHR-009 — Define local development and environment strategy](roadmap/tasks/FHR-009.md)
-- [ ] [FHR-010 — Define engineering standards](roadmap/tasks/FHR-010.md)
+- [x] [FHR-001 — Confirm product scope and non-goals](roadmap/tasks/FHR-001.md) *(documented; verification pending)*
+- [x] [FHR-002 — Confirm service boundaries and ownership](roadmap/tasks/FHR-002.md) *(documented; verification pending)*
+- [x] [FHR-003 — Confirm hosting hardware and operating constraints](roadmap/tasks/FHR-003.md) *(documented; verification pending)*
+- [x] [FHR-004 — Create architecture decision records (ADRs)](roadmap/tasks/FHR-004.md) *(documented; verification pending)*
+- [x] [FHR-005 — Define data classification and threat model](roadmap/tasks/FHR-005.md) *(documented; verification pending)*
+- [x] [FHR-006 — Define repository strategy](roadmap/tasks/FHR-006.md) *(documented; verification pending)*
+- [x] [FHR-007 — Define API and event contract conventions](roadmap/tasks/FHR-007.md) *(documented; verification pending)*
+- [x] [FHR-008 — Choose local container runtime](roadmap/tasks/FHR-008.md) *(documented; verification pending)*
+- [x] [FHR-009 — Define local development and environment strategy](roadmap/tasks/FHR-009.md) *(documented; verification pending)*
+- [x] [FHR-010 — Define engineering standards](roadmap/tasks/FHR-010.md) *(documented; verification pending)*
 
-**Exit gate:** Review all acceptance criteria, run phase-level end-to-end and security tests, confirm documentation/operational readiness, and record evidence in `PROJECT_STATE.md`.
+**Exit gate (pending):** Review all acceptance criteria, run phase-level end-to-end and security tests as applicable, confirm documentation/operational readiness, and record evidence in `PROJECT_STATE.md`. **Status:** not yet evidenced.
 
 ## M1 — Platform & Identity
 
-Task range: FHR-011–FHR-021 (11 tasks).
+Task range: FHR-011–FHR-021 (11 tasks). **Tasks marked done in tracker:** 11/11. **Exit gate:** pending/unverified.
 
-- [ ] [FHR-011 — Create deployment-infra repository](roadmap/tasks/FHR-011.md)
-- [ ] [FHR-012 — Provision PostgreSQL](roadmap/tasks/FHR-012.md)
-- [ ] [FHR-013 — Provision reverse proxy / private ingress](roadmap/tasks/FHR-013.md)
-- [ ] [FHR-014 — Set up Tailscale access model](roadmap/tasks/FHR-014.md)
-- [ ] [FHR-015 — Create clinical-api repository](roadmap/tasks/FHR-015.md)
-- [ ] [FHR-016 — Create web-pwa repository](roadmap/tasks/FHR-016.md)
-- [ ] [FHR-017 — Implement authentication](roadmap/tasks/FHR-017.md)
-- [ ] [FHR-018 — Implement family membership and RBAC](roadmap/tasks/FHR-018.md)
-- [ ] [FHR-019 — Implement audit event foundation](roadmap/tasks/FHR-019.md)
-- [ ] [FHR-020 — Build application shell and navigation](roadmap/tasks/FHR-020.md)
-- [ ] [FHR-021 — Add automated test foundation](roadmap/tasks/FHR-021.md)
+- [x] [FHR-011 — Create deployment-infra repository](roadmap/tasks/FHR-011.md) *(documented; verification pending — deployment repo not present in workspace)*
+- [x] [FHR-012 — Provision PostgreSQL](roadmap/tasks/FHR-012.md) *(documented; verification pending — deployment/runtime not verified in workspace)*
+- [x] [FHR-013 — Provision reverse proxy / private ingress](roadmap/tasks/FHR-013.md) *(documented; verification pending — deployment/runtime not verified in workspace)*
+- [x] [FHR-014 — Set up Tailscale access model](roadmap/tasks/FHR-014.md) *(documented; verification pending)*
+- [x] [FHR-015 — Create clinical-api repository](roadmap/tasks/FHR-015.md) *(documented; partial scaffold present in `MEDICAL_HUB_NJ_BE`, verification pending)*
+- [x] [FHR-016 — Create web-pwa repository](roadmap/tasks/FHR-016.md) *(documented; app scaffold present in `MEDICAL_HUB_RE_FE`, dev UI verified on :5173 this session, full acceptance verification pending)*
+- [x] [FHR-017 — Implement authentication](roadmap/tasks/FHR-017.md) *(documented; verification pending)*
+- [x] [FHR-018 — Implement family membership and RBAC](roadmap/tasks/FHR-018.md) *(documented; verification pending)*
+- [x] [FHR-019 — Implement audit event foundation](roadmap/tasks/FHR-019.md) *(documented; verification pending)*
+- [x] [FHR-020 — Build application shell and navigation](roadmap/tasks/FHR-020.md) *(documented; partial UI present, verification pending)*
+- [x] [FHR-021 — Add automated test foundation](roadmap/tasks/FHR-021.md) *(documented; verification pending)*
 
-**Exit gate:** Review all acceptance criteria, run phase-level end-to-end and security tests, confirm documentation/operational readiness, and record evidence in `PROJECT_STATE.md`.
+**Exit gate (pending):** Review all acceptance criteria, run phase-level end-to-end and security tests as applicable, confirm documentation/operational readiness, and record evidence in `PROJECT_STATE.md`. **Status:** not yet evidenced.
 
 ## M2 — Family & Patient Registry
 
-Task range: FHR-022–FHR-027 (6 tasks).
+Task range: FHR-022–FHR-027 (6 tasks). **Tasks marked done in tracker:** 6/6. **Exit gate:** evidence recorded for implemented M2 scope (2026-11-14); broader platform/deployment E2E readiness remains dependent on unresolved M0/M1 foundations.
 
-- [ ] [FHR-022 — Design identity and patient schema](roadmap/tasks/FHR-022.md)
-- [ ] [FHR-023 — Implement family workspace APIs](roadmap/tasks/FHR-023.md)
-- [ ] [FHR-024 — Implement patient profile APIs](roadmap/tasks/FHR-024.md)
-- [ ] [FHR-025 — Build family member management UI](roadmap/tasks/FHR-025.md)
-- [ ] [FHR-026 — Model allergies and medical background](roadmap/tasks/FHR-026.md)
-- [ ] [FHR-027 — Test patient-level access isolation](roadmap/tasks/FHR-027.md)
+- [x] [FHR-022 — Design identity and patient schema](roadmap/tasks/FHR-022.md) — migration/ERD implemented and executed in local PostgreSQL; schema-backed tests passed.
+- [x] [FHR-023 — Implement family workspace APIs](roadmap/tasks/FHR-023.md) — DB-backed family/membership APIs with admin-scoped management and integration coverage.
+- [x] [FHR-024 — Implement patient profile APIs](roadmap/tasks/FHR-024.md) — DB-backed patient profile/grant APIs with scoping, audit hooks, and integration coverage.
+- [x] [FHR-025 — Build family member management UI](roadmap/tasks/FHR-025.md) — responsive management UI integrated with M2 APIs; FE build passed.
+- [x] [FHR-026 — Model allergies and medical background](roadmap/tasks/FHR-026.md) — allergy/condition schema and APIs supporting required states/source/verification; tests passed.
+- [x] [FHR-027 — Test patient-level access isolation](roadmap/tasks/FHR-027.md) — automated negative isolation tests for implemented patient APIs passed.
 
-**Exit gate:** Review all acceptance criteria, run phase-level end-to-end and security tests, confirm documentation/operational readiness, and record evidence in `PROJECT_STATE.md`.
+**Exit gate (recorded for M2 scope, 2026-11-14):** Acceptance criteria verified at task/integration level in local dev environment (`medical-hub-postgres` on `localhost:55432`; `MEDICAL_HUB_NJ_BE` build/contract/migrate/tests 10/10 pass; `MEDICAL_HUB_RE_FE` build pass). Evidence recorded in `PROJECT_STATE.md` and task files. Full phase E2E/operational production readiness remains contingent on verified M0/M1 platform foundations (auth/session, canonical contracts/CI, deployment/ingress, backup/restore).
 
 ## M3 — Clinical Taxonomy & Case Management
 
-Task range: FHR-028–FHR-035 (8 tasks).
+Task range: FHR-028–FHR-035 (8 tasks). **Tasks marked done in tracker:** 8/8. **Exit gate:** evidence recorded for implemented M3 scope (2026-11-14); broader platform/E2E/operational readiness remains dependent on unresolved foundations.
 
-- [ ] [FHR-028 — Design speciality and document taxonomy](roadmap/tasks/FHR-028.md)
-- [ ] [FHR-029 — Implement speciality management APIs](roadmap/tasks/FHR-029.md)
-- [ ] [FHR-030 — Design medical case schema](roadmap/tasks/FHR-030.md)
-- [ ] [FHR-031 — Implement case management APIs](roadmap/tasks/FHR-031.md)
-- [ ] [FHR-032 — Design doctor, hospital and laboratory records](roadmap/tasks/FHR-032.md)
-- [ ] [FHR-033 — Implement provider management APIs](roadmap/tasks/FHR-033.md)
-- [ ] [FHR-034 — Build speciality and provider screens](roadmap/tasks/FHR-034.md)
-- [ ] [FHR-035 — Build case management UI](roadmap/tasks/FHR-035.md)
+- [x] [FHR-028 — Design speciality and document taxonomy](roadmap/tasks/FHR-028.md) — taxonomy schema (specialities/categories/tags), seeds, deactivation semantics, migration and integration verification.
+- [x] [FHR-029 — Implement speciality management APIs](roadmap/tasks/FHR-029.md) — taxonomy CRUD/deactivate/validation/duplicate handling with in-repo contract and integration tests.
+- [x] [FHR-030 — Design medical case schema](roadmap/tasks/FHR-030.md) — patient/family-scoped cases, speciality/provider joins, and auditable case history.
+- [x] [FHR-031 — Implement case management APIs](roadmap/tasks/FHR-031.md) — scoped case CRUD/status transitions/close-reopen/link-unlink APIs with integration coverage.
+- [x] [FHR-032 — Design doctor, hospital and laboratory records](roadmap/tasks/FHR-032.md) — reusable provider/facility schema and duplicate-handling notes.
+- [x] [FHR-033 — Implement provider management APIs](roadmap/tasks/FHR-033.md) — provider/facility management, search/associations, and case-provider linking with audit hooks.
+- [x] [FHR-034 — Build speciality and provider screens](roadmap/tasks/FHR-034.md) — FE Taxonomy & Providers module wired to APIs; build verified.
+- [x] [FHR-035 — Build case management UI](roadmap/tasks/FHR-035.md) — FE Cases module (list/detail/create/filters/status/links/history) wired to APIs; build verified.
 
-**Exit gate:** Review all acceptance criteria, run phase-level end-to-end and security tests, confirm documentation/operational readiness, and record evidence in `PROJECT_STATE.md`.
+**Exit gate (recorded for M3 scope, 2026-11-14):** Acceptance criteria verified at task/integration level in local dev environment (`medical-hub-postgres` on `localhost:55432`; M3 migration applied). Evidence: `MEDICAL_HUB_NJ_BE` `npm run build`, `npm run contract:validate` (34 paths), `DB_PORT=55432 npm run migrate`, `DB_PORT=55432 npm run test:integration` **PASS (12/12)**; `MEDICAL_HUB_RE_FE` `npm run build` **PASS**; BE/FE dev servers running locally (3333/5173). Recorded in `PROJECT_STATE.md` and task files. Full phase E2E/security/operational production readiness remains contingent on hardened auth/RBAC/contracts/CI, deployment/ingress, and later-milestone linkages (encounters/documents/exports).
 
-## M4 — Encounters & Structured Clinical Records
+## M4 — Clinical record foundation
 
-Task range: FHR-036–FHR-044 (9 tasks).
+Task range: FHR-036–FHR-044 (9 tasks). **Tasks marked done in tracker:** 9/9. **Exit gate:** evidence recorded for implemented M4 scope (2026-11-14); broader E2E/security/operational readiness and future document/linkage integrations remain.
 
-- [ ] [FHR-036 — Design encounter schema](roadmap/tasks/FHR-036.md)
-- [ ] [FHR-037 — Implement encounter APIs](roadmap/tasks/FHR-037.md)
-- [ ] [FHR-038 — Design diagnosis/condition records](roadmap/tasks/FHR-038.md)
-- [ ] [FHR-039 — Design medication and prescription records](roadmap/tasks/FHR-039.md)
-- [ ] [FHR-040 — Design investigation and observation records](roadmap/tasks/FHR-040.md)
-- [ ] [FHR-041 — Design procedure and immunisation records](roadmap/tasks/FHR-041.md)
-- [ ] [FHR-042 — Implement clinical record APIs](roadmap/tasks/FHR-042.md)
-- [ ] [FHR-043 — Build clinical record entry forms](roadmap/tasks/FHR-043.md)
-- [ ] [FHR-044 — Implement source and verification workflow](roadmap/tasks/FHR-044.md)
+- [x] [FHR-036 — Design encounter schema](roadmap/tasks/FHR-036.md) — encounter schema with types/status/links and date-only vs timestamp+timezone semantics; migration and integration verification.
+- [x] [FHR-037 — Implement encounter APIs](roadmap/tasks/FHR-037.md) — scoped encounter create/list/get/update/cancel APIs with lifecycle/access tests.
+- [x] [FHR-038 — Design diagnosis/condition records](roadmap/tasks/FHR-038.md) — structured clinical diagnosis records with provenance, certainty/status, and verification fields.
+- [x] [FHR-039 — Design medication and prescription records](roadmap/tasks/FHR-039.md) — separate medication orders and statements with structured dose/unit/date/provenance fields.
+- [x] [FHR-040 — Design investigation and observation records](roadmap/tasks/FHR-040.md) — investigations/observations with units/reference ranges, original text retention, and provenance fields.
+- [x] [FHR-041 — Design procedure and immunisation records](roadmap/tasks/FHR-041.md) — procedure/immunisation records with source/provenance and auditable history support.
+- [x] [FHR-042 — Implement clinical record APIs](roadmap/tasks/FHR-042.md) — scoped CRUD/list/verification APIs for core M4 clinical record types plus provenance/history; M2 background allergy/condition APIs retained.
+- [x] [FHR-043 — Build clinical record entry forms](roadmap/tasks/FHR-043.md) — FE Clinical Records module for encounters and structured entry/listing/verification with responsive UI; build verified.
+- [x] [FHR-044 — Implement source and verification workflow](roadmap/tasks/FHR-044.md) — unverified/verified/corrected/entered-in-error workflow with append-only provenance/correction history and UI visibility.
 
-**Exit gate:** Review all acceptance criteria, run phase-level end-to-end and security tests, confirm documentation/operational readiness, and record evidence in `PROJECT_STATE.md`.
+**Exit gate (recorded for M4 scope, 2026-11-14):** Acceptance criteria verified at task/integration level in local dev environment (`medical-hub-postgres` on `localhost:55432`; M4 migration applied). Evidence: `MEDICAL_HUB_NJ_BE` `npm run build`, `npm run contract:validate` (64 paths), `DB_PORT=55432 npm run migrate`, `DB_PORT=55432 npm run test:integration` **PASS (14/14)**; `MEDICAL_HUB_RE_FE` `npm run build` **PASS**; dev servers running locally (3333/5173). Recorded in `PROJECT_STATE.md` and task files. Full phase E2E/security/operational production readiness and complete document-service linkages remain contingent on later milestones and hardened foundations.
 
 ## M5 — Document Management & Mobile Capture
 
-Task range: FHR-045–FHR-054 (10 tasks).
+Task range: FHR-045–FHR-054 (10 tasks). **Tasks:** 8 done, 2 in progress, 0 backlog (workspace/local-verified baseline, 2026-11-14). **Exit gate:** pending (substantially progressed; remaining acceptance/evidence gaps below).
 
-- [ ] [FHR-045 — Define document service boundary and storage contract](roadmap/tasks/FHR-045.md)
-- [ ] [FHR-046 — Create document-service repository](roadmap/tasks/FHR-046.md)
-- [ ] [FHR-047 — Design document metadata and version schema](roadmap/tasks/FHR-047.md)
-- [ ] [FHR-048 — Implement filesystem storage adapter](roadmap/tasks/FHR-048.md)
-- [ ] [FHR-049 — Implement secure upload/download APIs](roadmap/tasks/FHR-049.md)
-- [ ] [FHR-050 — Implement document metadata and linking APIs](roadmap/tasks/FHR-050.md)
-- [ ] [FHR-051 — Build document upload and management UI](roadmap/tasks/FHR-051.md)
-- [ ] [FHR-052 — Implement mobile camera capture and multipage workflow](roadmap/tasks/FHR-052.md)
-- [ ] [FHR-053 — Implement document versioning and duplicate detection](roadmap/tasks/FHR-053.md)
-- [ ] [FHR-054 — Harden document handling](roadmap/tasks/FHR-054.md)
+- [x] [FHR-045 — Define document service boundary and storage contract](roadmap/tasks/FHR-045.md) — separate document service + OpenAPI boundary and canonical `MEDICAL_HUB_API_CONTRACTS` baseline; runtime cross-service enforcement deferred per no-auth directive.
+- [x] [FHR-046 — Create document-service repository](roadmap/tasks/FHR-046.md) — independent skeleton in workspace (git init), health/docs/config/scripts/tests, CI+deploy scaffolding, backup/restore scripts; remote CI/deploy execution pending.
+- [x] [FHR-047 — Design document metadata and version schema](roadmap/tasks/FHR-047.md) — migration 006 applied; immutable metadata/versions/links/events schema verified.
+- [x] [FHR-048 — Implement filesystem storage adapter](roadmap/tasks/FHR-048.md) — private storage, UUID keys, atomic writes, SHA-256, path safety, cleanup helper.
+- [~] [FHR-049 — Implement secure upload/download APIs](roadmap/tasks/FHR-049.md) *(in progress — multipart/limits/allowlist+signature/sanitised streaming/audit/malware hook and negative tests verified; authoritative authz denial, signed URLs, HTTP range, external malware integration pending)*
+- [x] [FHR-050 — Implement document metadata and linking APIs](roadmap/tasks/FHR-050.md) — metadata/link/unassigned APIs with audited events verified.
+- [x] [FHR-051 — Build document upload and management UI](roadmap/tasks/FHR-051.md) — drag/drop, multi-file queue/progress/retry, metadata, filters/unassigned inbox, detail/preview, version/link UI; FE build verified (physical mobile E2E limited).
+- [~] [FHR-052 — Implement mobile camera capture and multipage workflow](roadmap/tasks/FHR-052.md) *(in progress — camera-capable inputs and client-side multipage sequencing/reorder/retake + PDF assembly/upload implemented; supported mobile-browser HTTPS/device acceptance and image-quality checks pending)*
+- [x] [FHR-053 — Implement document versioning and duplicate detection](roadmap/tasks/FHR-053.md) — immutable versions, SHA-256, duplicate warning without discard, retrievable history.
+- [x] [FHR-054 — Harden document handling](roadmap/tasks/FHR-054.md) — baseline hardening, malware scan hook, safe headers/private temp handling, and negative security tests (oversized/malformed/spoofed/malicious/EICAR hook) passing; advanced parser/bomb hardening and external scanner deployment remain follow-up.
 
-**Exit gate:** Review all acceptance criteria, run phase-level end-to-end and security tests, confirm documentation/operational readiness, and record evidence in `PROJECT_STATE.md`.
+**Exit gate (pending):** **Project directive:** build/run without authentication now (`AUTH_DISABLED`), integrate real auth/service-to-service enforcement later. Re-evaluation (2026-11-14): core M5 implementation and local verification substantially complete (doc-service 2/2 tests, BE 14/14, FE build, contracts/CI/backup scaffolding). Gate remains **not fully closed** pending: enforced cross-service/patient authz (deferred), external malware scanner/range/signing, supported-device HTTPS capture evidence, and executed deploy/CI/operational E2E in target environment.
 
 ## M6 — Timeline, Search & User Experience
 
@@ -114,10 +116,10 @@ Task range: FHR-055–FHR-061 (7 tasks).
 
 ## M7 — Backup, Recovery & Production Hardening
 
-Task range: FHR-062–FHR-069 (8 tasks).
+Task range: FHR-062–FHR-069 (8 tasks). **Tasks:** 0 done, 2 in progress, 6 backlog (local drill progress recorded 2026-11-14).
 
-- [ ] [FHR-062 — Implement PostgreSQL backup automation](roadmap/tasks/FHR-062.md)
-- [ ] [FHR-063 — Implement document backup automation](roadmap/tasks/FHR-063.md)
+- [~] [FHR-062 — Implement PostgreSQL backup automation](roadmap/tasks/FHR-062.md) *(in progress — local pg_dump drill for document tables via Docker + backup/restore scripts added; full scheduled/encrypted/off-host automation and clean-DB restore demo pending)*
+- [~] [FHR-063 — Implement document backup automation](roadmap/tasks/FHR-063.md) *(in progress — local document bytes archive + restore drill and checksum-backed metadata/scripts available; Restic/equivalent encrypted versioned off-host automation/integrity verification pending)*
 - [ ] [FHR-064 — Implement coordinated recovery procedure](roadmap/tasks/FHR-064.md)
 - [ ] [FHR-065 — Perform security review and penetration-style tests](roadmap/tasks/FHR-065.md)
 - [ ] [FHR-066 — Configure host reliability](roadmap/tasks/FHR-066.md)
@@ -125,7 +127,7 @@ Task range: FHR-062–FHR-069 (8 tasks).
 - [ ] [FHR-068 — Run family pilot with synthetic then approved records](roadmap/tasks/FHR-068.md)
 - [ ] [FHR-069 — MVP release gate and sign-off](roadmap/tasks/FHR-069.md)
 
-**Exit gate:** Review all acceptance criteria, run phase-level end-to-end and security tests, confirm documentation/operational readiness, and record evidence in `PROJECT_STATE.md`.
+**Exit gate:** Review all acceptance criteria, run phase-level end-to-end and security tests, confirm documentation/operational readiness, and record evidence in `PROJECT_STATE.md`. **Status:** not met; no real family records before access-control, encryption and restore gates pass.
 
 ## M8 — Document Intelligence (Post-MVP)
 

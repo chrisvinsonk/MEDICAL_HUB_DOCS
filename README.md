@@ -73,12 +73,12 @@ The renderer validates task IDs and dependency references. `--check` fails if th
 ## Repository strategy — no monorepo
 
 Independent repositories are expected:
-- `MEDICAL_HUB_WEB`
-- `MEDICAL_HUB_CLINICAL_API`
-- `MEDICAL_HUB_DOCUMENT_SERVICE`
-- `MEDICAL_HUB_DEPLOYMENT`
-- `MEDICAL_HUB_API_CONTRACTS`
-- `MEDICAL_HUB_AI_SERVICE` (post-MVP)
+- `MEDICAL_HUB_RE_FE` — React + Vite frontend (replaces `MEDICAL_HUB_WEB` / `family-health-web`)
+- `MEDICAL_HUB_NJ_BE` — Express/AdonisJS backend inclusive of:
+  - Clinical API (replaces `MEDICAL_HUB_CLINICAL_API` / `family-health-clinical-api`)
+  - Document Service (formerly separate `MEDICAL_HUB_DOCUMENT_SERVICE`)
+  - API Contracts (formerly separate `MEDICAL_HUB_API_CONTRACTS`)
+- `MEDICAL_HUB_AI_SERVICE` (post-MVP) — Python/FastAI service for OCR, embeddings, RAG
 - `MEDICAL_HUB_DOCS` (this repository)
 
 Names are proposed conventions; the user may adjust them. Do not create a shared monorepo.
