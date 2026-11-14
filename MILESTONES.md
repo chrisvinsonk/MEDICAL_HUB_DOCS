@@ -131,39 +131,39 @@ Task range: FHR-062–FHR-069 (8 tasks). **Tasks:** 8 done, 0 in progress, 0 bac
 
 ## M8 — Document Intelligence (Post-MVP)
 
-Task range: FHR-070–FHR-075 (6 tasks).
+Task range: FHR-070–FHR-075 (6 tasks). **Status:** deferred/skipped (2026-11-14) — AI OCR/extraction/RAG module to be built later per owner direction.
 
-- [ ] [FHR-070 — Create AI service boundary and data contracts](roadmap/tasks/FHR-070.md)
-- [ ] [FHR-071 — Implement OCR pipeline](roadmap/tasks/FHR-071.md)
-- [ ] [FHR-072 — Implement document classification suggestions](roadmap/tasks/FHR-072.md)
-- [ ] [FHR-073 — Implement structured clinical extraction proposals](roadmap/tasks/FHR-073.md)
-- [ ] [FHR-074 — Build human verification UI](roadmap/tasks/FHR-074.md)
-- [ ] [FHR-075 — Create processing queue and retry model](roadmap/tasks/FHR-075.md)
+- [~] [FHR-070 — Create AI service boundary and data contracts](roadmap/tasks/FHR-070.md) *(deferred)*
+- [~] [FHR-071 — Implement OCR pipeline](roadmap/tasks/FHR-071.md) *(deferred)*
+- [~] [FHR-072 — Implement document classification suggestions](roadmap/tasks/FHR-072.md) *(deferred)*
+- [~] [FHR-073 — Implement structured clinical extraction proposals](roadmap/tasks/FHR-073.md) *(deferred)*
+- [~] [FHR-074 — Build human verification UI](roadmap/tasks/FHR-074.md) *(deferred)*
+- [~] [FHR-075 — Create processing queue and retry model](roadmap/tasks/FHR-075.md) *(deferred)*
 
-**Exit gate:** Review all acceptance criteria, run phase-level end-to-end and security tests, confirm documentation/operational readiness, and record evidence in `PROJECT_STATE.md`.
+**Exit gate:** deferred (not in current execution scope).
 
 ## M9 — Conversational RAG
 
-Task range: FHR-076–FHR-081 (6 tasks).
+Task range: FHR-076–FHR-081 (6 tasks). **Status:** deferred/skipped (2026-11-14) — AI OCR/extraction/RAG module to be built later per owner direction.
 
-- [ ] [FHR-076 — Define retrieval permissions and safety contract](roadmap/tasks/FHR-076.md)
-- [ ] [FHR-077 — Design chunking and embedding pipeline](roadmap/tasks/FHR-077.md)
-- [ ] [FHR-078 — Implement hybrid retrieval](roadmap/tasks/FHR-078.md)
-- [ ] [FHR-079 — Integrate local LLM runtime](roadmap/tasks/FHR-079.md)
-- [ ] [FHR-080 — Build conversational API and UI](roadmap/tasks/FHR-080.md)
-- [ ] [FHR-081 — Evaluate clinical RAG quality and safety](roadmap/tasks/FHR-081.md)
+- [~] [FHR-076 — Define retrieval permissions and safety contract](roadmap/tasks/FHR-076.md) *(deferred)*
+- [~] [FHR-077 — Design chunking and embedding pipeline](roadmap/tasks/FHR-077.md) *(deferred)*
+- [~] [FHR-078 — Implement hybrid retrieval](roadmap/tasks/FHR-078.md) *(deferred)*
+- [~] [FHR-079 — Integrate local LLM runtime](roadmap/tasks/FHR-079.md) *(deferred)*
+- [~] [FHR-080 — Build conversational API and UI](roadmap/tasks/FHR-080.md) *(deferred)*
+- [~] [FHR-081 — Evaluate clinical RAG quality and safety](roadmap/tasks/FHR-081.md) *(deferred)*
 
-**Exit gate:** Review all acceptance criteria, run phase-level end-to-end and security tests, confirm documentation/operational readiness, and record evidence in `PROJECT_STATE.md`.
+**Exit gate:** deferred (not in current execution scope).
 
-## M10 — Advanced Clinical Workflows
+## M10 — Expanded clinical utility
 
-Task range: FHR-082–FHR-086 (5 tasks).
+Task range: FHR-082–FHR-086 (5 tasks). **Tasks:** 5 done, 0 in progress, 0 backlog (implementation, local verification, and contract/doc evidence recorded 2026-11-14).
 
-- [ ] [FHR-082 — Add appointment management](roadmap/tasks/FHR-082.md)
-- [ ] [FHR-083 — Add medication schedule and reminders](roadmap/tasks/FHR-083.md)
-- [ ] [FHR-084 — Add lab result trend visualisation](roadmap/tasks/FHR-084.md)
-- [ ] [FHR-085 — Add insurance and claims records](roadmap/tasks/FHR-085.md)
-- [ ] [FHR-086 — Evaluate FHIR export/import](roadmap/tasks/FHR-086.md)
+- [x] [FHR-082 — Add appointment management](roadmap/tasks/FHR-082.md) — appointments with date/time/timezone, case/provider/facility linkage, status/cancellation semantics, and opt-in reminder metadata; scoped APIs/UI and timeline/search integration.
+- [x] [FHR-083 — Add medication schedule and reminders](roadmap/tasks/FHR-083.md) — user-entered schedules with start/end, adherence notes, opt-in reminder preferences; explicitly distinguishes prescribed orders from user-confirmed active medication (no inference from old prescriptions).
+- [x] [FHR-084 — Add lab result trend visualisation](roadmap/tasks/FHR-084.md) — comparable numeric trends (same test/unit) with units/reference ranges/dates and source access; no diagnostic interpretation and no incompatible-unit/method mixing.
+- [x] [FHR-085 — Add insurance and claims records](roadmap/tasks/FHR-085.md) — access-controlled policies/coverage and claim/preauthorisation/bill/correspondence records linked to case/encounter/documents; sensitive identifiers masked in UI.
+- [x] [FHR-086 — Evaluate FHIR export/import](roadmap/tasks/FHR-086.md) — best-effort evaluation export/mapping for selected concepts (Patient, Condition, AllergyIntolerance, MedicationRequest, Observation, Encounter, DocumentReference) with documented limitations/unsupported fields; **no claim of full FHIR compliance**, import not implemented.
 
-**Exit gate:** Review all acceptance criteria, run phase-level end-to-end and security tests, confirm documentation/operational readiness, and record evidence in `PROJECT_STATE.md`.
+**Exit gate (recorded for M10 scope, 2026-11-14):** Acceptance criteria implemented and verified in local dev environment (migration 006 applied; BE build/contract 84 paths/tests 17/17 PASS; FE build PASS; API smoke PASS for appointments/schedules/adherence/lab trends/insurance/FHIR export). Full operational/production readiness remains subject to external prerequisites (FHR-052/060 device/target validation, enforced auth, target DR/pentest/sign-off) before real records.
 
