@@ -85,7 +85,7 @@ Task range: FHR-036–FHR-044 (9 tasks). **Tasks marked done in tracker:** 9/9. 
 
 ## M5 — Document Management & Mobile Capture
 
-Task range: FHR-045–FHR-054 (10 tasks). **Tasks:** 10 done, 0 in progress, 0 backlog (implementation + local/desktop/CI evidence recorded 2026-11-14; physical device HTTPS and target-environment operational validation documented as external prerequisites).
+Task range: FHR-045–FHR-054 (10 tasks). **Tasks:** 9 done, 1 in progress, 0 backlog (implementation + local/desktop/CI evidence recorded 2026-11-14; FHR-052 device acceptance pending). **Exit gate:** pending.
 
 - [x] [FHR-045 — Define document service boundary and storage contract](roadmap/tasks/FHR-045.md) — separate document service + OpenAPI boundary and canonical `MEDICAL_HUB_API_CONTRACTS` baseline.
 - [x] [FHR-046 — Create document-service repository](roadmap/tasks/FHR-046.md) — independent service/repo, health/docs/config/scripts/tests, CI, deploy scaffolding, backup/restore scripts.
@@ -94,25 +94,25 @@ Task range: FHR-045–FHR-054 (10 tasks). **Tasks:** 10 done, 0 in progress, 0 b
 - [x] [FHR-049 — Implement secure upload/download APIs](roadmap/tasks/FHR-049.md) — secure multipart upload, allowlist/signature/malware hooks, audited streaming, Range (206/416), signed URLs/tokens, enforceable authz paths (integration-tested).
 - [x] [FHR-050 — Implement document metadata and linking APIs](roadmap/tasks/FHR-050.md) — metadata/link/unassigned APIs with audited events.
 - [x] [FHR-051 — Build document upload and management UI](roadmap/tasks/FHR-051.md) — drag/drop, multi-file queue/progress/retry, metadata/filters/unassigned/detail/preview/version/link UI.
-- [x] [FHR-052 — Implement mobile camera capture and multipage workflow](roadmap/tasks/FHR-052.md) — camera-capable inputs, multipage sequencing/reorder/retake, heuristic quality checks, client-side single-PDF assembly (pdf-lib), upload retry; secure-context guidance (HTTPS/localhost) and local/desktop verification + device acceptance checklist recorded (`deploy/evidence/E2E_FHR052_FHR060_2026-11-14.md`).
+- [~] [FHR-052 — Implement mobile camera capture and multipage workflow](roadmap/tasks/FHR-052.md) *(in progress — implementation complete: camera inputs, multipage sequencing/reorder/retake, quality checks, client-side PDF assembly, upload/retry, secure-context guidance; local/desktop/build/smoke verification and device checklist recorded (`deploy/evidence/E2E_FHR052_FHR060_2026-11-14.md`). **Not complete:** supported physical mobile-browser HTTPS/device acceptance evidence not captured in this environment.)*
 - [x] [FHR-053 — Implement document versioning and duplicate detection](roadmap/tasks/FHR-053.md) — immutable versions, SHA-256, duplicate warning, retrievable history.
 - [x] [FHR-054 — Harden document handling](roadmap/tasks/FHR-054.md) — baseline hardening, malware hooks, safe headers/private storage, negative security tests passing.
 
-**Exit gate (recorded, conditional on external validation):** Implementation and local/CI/desktop evidence complete (builds/tests/contracts PASS, operational smokes). Physical mobile-device HTTPS capture acceptance and target-environment operational E2E remain external prerequisites (checklists provided); runtime remains no-auth by directive unless enforcement enabled.
+**Exit gate (pending):** Implementation and local/CI/desktop evidence complete for M5 components, but gate not closed until FHR-052 supported physical mobile-browser HTTPS/device acceptance is executed/evidenced in a target environment.
 
 ## M6 — Timeline, Search & User Experience
 
-Task range: FHR-055–FHR-061 (7 tasks). **Tasks:** 7 done, 0 in progress, 0 backlog (implementation + local/desktop/automated evidence recorded 2026-11-14; target-environment/mobile-device operational validation documented as external prerequisites).
+Task range: FHR-055–FHR-061 (7 tasks). **Tasks:** 6 done, 1 in progress, 0 backlog (implementation + local/desktop/automated evidence recorded 2026-11-14; FHR-060 mobile/target acceptance pending). **Exit gate:** pending.
 
 - [x] [FHR-055 — Implement unified patient timeline API](roadmap/tasks/FHR-055.md) — unified patient timeline, event-date sorting, missing-date labeling, stable pagination, access-scoped; tests/build/contract PASS.
 - [x] [FHR-056 — Implement metadata and full-text search baseline](roadmap/tasks/FHR-056.md) — scoped metadata/notes search with grant-aware filtering and optional document metadata merge.
 - [x] [FHR-057 — Build patient overview dashboard](roadmap/tasks/FHR-057.md) — patient-scoped overview with explicit empty states.
 - [x] [FHR-058 — Build unified medical timeline](roadmap/tasks/FHR-058.md) — chronological grouped timeline UI with filters, details/provenance, source navigation, pagination.
 - [x] [FHR-059 — Build case detail workspace](roadmap/tasks/FHR-059.md) — integrated case workspace (encounters, linked docs/records, history).
-- [x] [FHR-060 — Conduct end-to-end workflow testing](roadmap/tasks/FHR-060.md) — desktop/local E2E workflow PASS (API journey + synthetic pilot, timeline/search verified), automated tests/builds PASS, UI navigation/rendering verified; triage and mobile/target acceptance checklist recorded (`deploy/evidence/E2E_FHR052_FHR060_2026-11-14.md`).
+- [~] [FHR-060 — Conduct end-to-end workflow testing](roadmap/tasks/FHR-060.md) *(in progress — desktop/local E2E verification complete: API journey and synthetic pilot PASS, timeline/search verified, automated tests/builds PASS, UI navigation/rendering verified; triage/checklists in `deploy/evidence/E2E_FHR052_FHR060_2026-11-14.md`. **Not complete:** mobile HTTPS/device critical journeys and target-environment operational E2E/release-blocker closure not executed/evidenced.)*
 - [x] [FHR-061 — Usability and accessibility pass](roadmap/tasks/FHR-061.md) — scoped pass (labels/keyboard/focus/contrast/responsive layouts, loading/error/empty states).
 
-**Exit gate (recorded, conditional on external validation):** Implementation and local/desktop/automated evidence complete. Physical mobile-device HTTPS and target-environment operational E2E remain external prerequisites (checklists and triage provided).
+**Exit gate (pending):** Implementation and local/desktop/automated evidence complete for M6 components, but gate not closed until FHR-060 (and dependent FHR-052) mobile HTTPS/device and target-environment operational E2E acceptance are executed/evidenced.
 
 ## M7 — Backup, Recovery & Production Hardening
 
