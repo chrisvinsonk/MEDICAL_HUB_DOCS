@@ -157,13 +157,13 @@ Task range: FHR-076–FHR-081 (6 tasks). **Status:** deferred/skipped (2026-11-1
 
 ## M10 — Expanded clinical utility
 
-Task range: FHR-082–FHR-086 (5 tasks). **Tasks:** 5 done, 0 in progress, 0 backlog (implementation, local verification, and contract/doc evidence recorded 2026-11-14).
+Task range: FHR-082–FHR-086 (5 tasks). **Tasks:** 4 done, 0 in progress, 0 backlog, 1 deferred/removed from scope (2026-11-14; appointments module removed from FE/BE/contracts).
 
-- [x] [FHR-082 — Add appointment management](roadmap/tasks/FHR-082.md) — appointments with date/time/timezone, case/provider/facility linkage, status/cancellation semantics, and opt-in reminder metadata; scoped APIs/UI and timeline/search integration.
+- [~] [FHR-082 — Appointment management (removed from scope)](roadmap/tasks/FHR-082.md) — implemented then removed per owner direction (2026-11-14); app does not include appointments management.
 - [x] [FHR-083 — Add medication schedule and reminders](roadmap/tasks/FHR-083.md) — user-entered schedules with start/end, adherence notes, opt-in reminder preferences; explicitly distinguishes prescribed orders from user-confirmed active medication (no inference from old prescriptions).
 - [x] [FHR-084 — Add lab result trend visualisation](roadmap/tasks/FHR-084.md) — comparable numeric trends (same test/unit) with units/reference ranges/dates and source access; no diagnostic interpretation and no incompatible-unit/method mixing.
 - [x] [FHR-085 — Add insurance and claims records](roadmap/tasks/FHR-085.md) — access-controlled policies/coverage and claim/preauthorisation/bill/correspondence records linked to case/encounter/documents; sensitive identifiers masked in UI.
 - [x] [FHR-086 — Evaluate FHIR export/import](roadmap/tasks/FHR-086.md) — best-effort evaluation export/mapping for selected concepts (Patient, Condition, AllergyIntolerance, MedicationRequest, Observation, Encounter, DocumentReference) with documented limitations/unsupported fields; **no claim of full FHIR compliance**, import not implemented.
 
-**Exit gate (recorded for M10 scope, 2026-11-14):** Acceptance criteria implemented and verified in local dev environment (migration 006 applied; BE build/contract 84 paths/tests 17/17 PASS; FE build PASS; API smoke PASS for appointments/schedules/adherence/lab trends/insurance/FHIR export). Full operational/production readiness remains subject to external prerequisites (FHR-052/060 device/target validation, enforced auth, target DR/pentest/sign-off) before real records.
+**Exit gate (revised for in-scope M10, 2026-11-14):** FHR-083–086 acceptance criteria implemented and verified in local dev environment (BE build/contract PASS, integration tests PASS, FE build PASS, API smoke PASS for schedules/adherence/lab trends/insurance/FHIR export). FHR-082 removed from scope (not part of gate). Full operational/production readiness remains subject to external prerequisites (FHR-052/060 device/target validation, enforced auth, target DR/pentest/sign-off) before real records.
 
