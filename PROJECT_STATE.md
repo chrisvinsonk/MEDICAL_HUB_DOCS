@@ -2,67 +2,64 @@
 
 > This file is the durable handoff between agents and development sessions. Update it after every work session. Only record verified state.
 
-- **Last updated:** 2026-11-14 (M5 gate re-evaluation: remote CI green, local operational smoke recorded, BE auth fix pushed; FHR-052 device-HTTPS and target deploy/E2E remain blocked)
-- **Current milestone:** **M5 — Document Management & Mobile Capture** substantially complete (9/10 done, 1 in progress; exit gate **pending**). **M7 — Backup/Recovery & Production Hardening** partially progressed (2/8 in progress from local drills).
-- **Overall status:** M0–M1 documented as done (21, exit gates unverified). M2–M4 completed (local/integration-verified). M5: 9/10 done, 1 in progress (`FHR-052`). M7: 0/8 done, 2 in progress (`FHR-062`, `FHR-063`). **51/86 done, 3 in progress, 32 backlog.**
+- **Last updated:** 2026-11-14 (M6 tasks implemented: timeline/search APIs, dashboard/timeline/case-workspace UI, E2E smoke, usability pass; docs/contracts reconciled)
+- **Current milestone:** **M5** substantially complete (9/10 done, 1 in progress; exit gate pending evidence). **M6** substantially complete (6/7 done, 1 in progress; exit gate pending). **M7** partially progressed (2/8 in progress from local drills).
+- **Overall status:** M0–M1 documented as done (21, exit gates unverified). M2–M4 completed (local/integration-verified). M5: 9/10 done, 1 in progress (`FHR-052`). M6: 6/7 done, 1 in progress (`FHR-060`). M7: 0/8 done, 2 in progress (`FHR-062`, `FHR-063`). **57/86 done, 4 in progress, 25 backlog.**
 - **Project directive (owner):** build/run **without authentication** now (`AUTH_DISABLED=true` runtime). Enforcement-capable authz/signed-download/service-validation paths implemented and integration-tested; enable/integrate with real auth/service credentials in target environment later.
-- **Active task IDs:** FHR-052, FHR-062, FHR-063
-- **Blocked/unverified:** (1) **FHR-052 acceptance evidence** — supported mobile-browser **HTTPS/device** multipage capture→PDF (camera permissions/flow, reorder/retake, quality checks, single-PDF upload) not verifiable here (no physical mobile device, no trusted HTTPS/tunneled mobile test endpoint). (2) **Target deploy + operational E2E** — no target deployment environment/credentials/infrastructure configured in workspace; remote-runner CI executed but target deploy/operational E2E cannot be performed.
-- **Latest documentation baseline:** M5/M7 tasks, milestones, and state updated 2026-11-14; `ROADMAP.md` regenerated from task frontmatter.
+- **Active task IDs:** FHR-052, FHR-060, FHR-062, FHR-063
+- **Blocked/unverified:** (1) **FHR-052 acceptance evidence** — supported mobile-browser **HTTPS/device** multipage capture→PDF not verifiable here (no physical mobile device, no trusted HTTPS/tunneled mobile test endpoint). (2) **FHR-060 / M5/M6 gates** — critical journeys not fully validated on mobile and target-environment deploy/operational E2E not executed (no target infra/credentials). (3) **M7** — full scheduled/encrypted/off-host backups, clean/DR restores, host/ingress/TLS/security hardening not met.
+- **Latest documentation baseline:** M5/M6/M7 tasks, milestones, and state updated 2026-11-14; `ROADMAP.md` regenerated from task frontmatter.
 - **Current deployed version:** none recorded/verified (local dev/runtime and deploy scaffolding only)
 - **Database migration state (local dev):** Docker `medical-hub-postgres` (`postgres:18-alpine`, `localhost:55432`, `medical_hub`). Applied/recorded: **002, 003, 004, 005** (BE) and **006** (document service).
-- **API contract versions:** BE `MEDICAL_HUB_NJ_BE/contracts/openapi.json` **`0.5.0-m4-progress` (64 paths)**. Document service `MEDICAL_HUB_DOCUMENT_SERVICE/contracts/openapi.json` **`0.2.0-m5-progress` (9 paths, incl. signed-download + Range-capable download)**. Canonical: `MEDICAL_HUB_API_CONTRACTS/` — **PASS** (clinical 64, document 9).
-- **Backup/restore state:** **Local drill executed (2026-11-14, document scope):** pg_dump of document tables via Docker (`/tmp/mh-doc-backup-drill/documents.sql`, 410 lines, exit 0) and document storage archive/restore (`document-files.tar.gz`, extracted to `/tmp/mh-doc-restore-drill/storage/documents`, exit 0). Scripts `backup.sh`/`restore.sh` present. **Not sufficient for M7 gates** (no full scheduled/encrypted/off-host automation, no clean full-DB restore demo, no coordinated DR/ops sign-off).
+- **API contract versions:** BE `MEDICAL_HUB_NJ_BE/contracts/openapi.json` **`0.6.0-m6-progress` (66 paths, incl. timeline/search)**. Document service **`0.2.0-m5-progress` (9 paths)**. Canonical `MEDICAL_HUB_API_CONTRACTS/` synced/validated (**clinical 66, document 9, PASS**).
+- **Backup/restore state:** **Local drill executed (2026-11-14, document scope):** pg_dump of document tables via Docker (`/tmp/mh-doc-backup-drill/documents.sql`, 410 lines, exit 0) and document storage archive/restore (`/tmp/mh-doc-backup-drill/document-files.tar.gz`, extracted to `/tmp/mh-doc-restore-drill/storage/documents`, exit 0). Scripts present. **Not sufficient for M7 gates**.
 
 ## Remote CI / traceability (2026-11-14)
 
 | Repo | Remote | Commit (pushed) | Workflow run | Result |
 |---|---|---|---|---|
-| `MEDICAL_HUB_DOCS` | `chrisvinsonk/MEDICAL_HUB_DOCS` | `e492e5a` | `43578392083` (Validate documentation and roadmap) | **success** |
-| `MEDICAL_HUB_RE_FE` | `chrisvinsonk/MEDICAL_HUB_RE_FE` | `3ae648a` (M5 UI/workflow) | `43578395931` (web-fe-ci) | **success** |
-| `MEDICAL_HUB_RE_FE` | same | `edb0209` (quality-check refinement) | pushed 2026-11-14 | CI triggered (build verified locally PASS) |
-| `MEDICAL_HUB_DOCUMENT_SERVICE` | `chrisvinsonk/MEDICAL_HUB_DOCUMENT_SERVICE` | initial/main pushed | `43578395301` (document-service-ci) | **success** |
-| `MEDICAL_HUB_API_CONTRACTS` | `chrisvinsonk/MEDICAL_HUB_API_CONTRACTS` | `1d3db23` | `43578395075` (contracts-ci) | **success** |
-| `MEDICAL_HUB_NJ_BE` | `chrisvinsonk/MEDICAL_HUB_NJ_BE` | `f8b82c4` | `43578396477` (clinical-api-ci) | **failure** (invalid bearer token expected 401 under `AUTH_DISABLED=true` CI) |
-| `MEDICAL_HUB_NJ_BE` | same | `c86981c` fix: reject invalid bearer tokens in no-auth mode | `43578949040` (clinical-api-ci) | **success** |
+| `MEDICAL_HUB_DOCS` | `chrisvinsonk/MEDICAL_HUB_DOCS` | `d94fb9a` | `43579212085` | **success** |
+| `MEDICAL_HUB_DOCUMENT_SERVICE` | `chrisvinsonk/MEDICAL_HUB_DOCUMENT_SERVICE` | initial `main` | `43578395301` | **success** |
+| `MEDICAL_HUB_API_CONTRACTS` | `chrisvinsonk/MEDICAL_HUB_API_CONTRACTS` | `4b926f1` (M6 sync) | `43580701559` | **success** |
+| `MEDICAL_HUB_NJ_BE` | `chrisvinsonk/MEDICAL_HUB_NJ_BE` | `c86981c` | `43578949040` | **success** |
+| `MEDICAL_HUB_NJ_BE` | same | `577aa8d` (M6 timeline/search) | `43580654315` | **success** |
+| `MEDICAL_HUB_RE_FE` | `chrisvinsonk/MEDICAL_HUB_RE_FE` | `edb0209` | `43579136425` | **success** |
+| `MEDICAL_HUB_RE_FE` | same | `616ffd1` (M6 dashboard/timeline/case workspace) | `43580653991` | **success** |
 
-## Local operational E2E smoke (2026-11-14, dev, `AUTH_DISABLED=true`)
+All listed remote CI runs for current pushed implementation commits are green.
 
-- **Services:** BE `http://127.0.0.1:3333` `/health` 200 OK; Document service `http://localhost:3334` `/health` 200 OK; FE `http://localhost:5173` (network `http://192.168.1.14:5173`).
-- **Document flow smoke (doc-service API):** `GET /v1/documents?familyId=11111111-1111-4111-8111-111111111111` → **200**; `POST /v1/documents/upload` (PDF) → **201** (doc created); `GET /v1/documents/:id` → **200**; `GET /v1/documents/:id/download` → **200** (`Accept-Ranges: bytes`, content returned); `GET /v1/documents/:id/download` with `Range: bytes=0-7` → **206** (`Content-Range: bytes 0-7/302`).
-- **Browser/tool check (FHR-052 evidence attempt):** opened `http://localhost:5173/#documents` in browser tool (tab loaded, title `MEDICAL HUB`) but snapshot/content extraction was limited in this context and no full interactive capture artifact produced. **Not** acceptable as supported mobile-browser HTTPS/device evidence.
+## Local verification evidence (2026-11-14)
 
-## FHR-052 / M5 gate status
+- **BE (`MEDICAL_HUB_NJ_BE`, `AUTH_DISABLED=true`):** `npm run build` PASS, `npm run contract:validate` PASS (66), `npm run test:integration` **PASS 17/17** (api, m2, m3, m4, **m6 timeline/search**). `/health` 200 OK.
+- **Document service (`MEDICAL_HUB_DOCUMENT_SERVICE`, `AUTH_DISABLED=true`):** build/contract/migrate/integration **PASS 4/4** (prior), `/health` 200 OK.
+- **FE (`MEDICAL_HUB_RE_FE`):** `npm run build` **PASS** (M6 dashboard, unified timeline, case workspace, refined capture checks).
+- **Canonical contracts:** `node MEDICAL_HUB_API_CONTRACTS/scripts/validate-contracts.js` **PASS** (clinical 66, document 9).
+- **Local operational/API E2E smokes:**
+  - Document flow: list 200, upload 201, get 200, download 200 (`Accept-Ranges: bytes`), range 206.
+  - **M6 workflow smoke (PASS):** create family → patient → case → encounter → upload report (doc-service 201) → add diagnosis/medication/investigation → `GET /v1/patients/:id/timeline` **200** (expected event types, stable meta, event-date ordering/missing-date handling) and `GET /v1/search?q=E2E` **200**.
+- **FHR-052 browser/tool check:** opened local `http://localhost:5173/#documents` (title `MEDICAL HUB`) but automated snapshot/content extraction limited; **not** supported mobile-browser HTTPS/device acceptance evidence.
 
-- **Implemented/build-verified:** camera-capable inputs, multipage sequencing/reorder/remove-retake, refined heuristic image-quality checks (size/resolution/sharpness-contrast variance, dark/overexposed warnings), client-side single-PDF assembly (`pdf-lib`), upload via multi-file queue with progress/status/retry (`MEDICAL_HUB_RE_FE/src/modules/documents/DocumentsModule.tsx`). FE build PASS; remote FE CI success (prior commit) and local refinement built/pushed.
-- **Verified in supporting stack:** signed downloads, HTTP Range, enforceable authz mode (tested), malware-scan hooks, negative security tests, local operational API smoke, remote CI green across repos.
-- **Not evidenced / blockers:** supported mobile-browser **HTTPS/device** acceptance (real device camera permissions and multipage→PDF flow) — **cannot be captured in this environment**. Target deploy and operational E2E in target environment — **blocked (no target infra/credentials)**.
-- **M5 exit gate:** **pending** (re-evaluated 2026-11-14).
+## M5/M6 gate status
+
+- **M5 (pending):** core implementation, hardening, signed/Range downloads, enforceable authz mode (tested), remote CI green for pushed commits, local smoke/drill evidence present. Not closed due to FHR-052 **mobile HTTPS/device** evidence and target deploy/operational E2E.
+- **M6 (pending):** FHR-055–059,061 done with scoped local/CI/build/test evidence; FHR-060 **in progress** (feasible local workflow smoke done) blocked on mobile/device HTTPS (FHR-052) and target-environment desktop+mobile critical journey/release-blocker evidence.
 
 ## M7 progress (local drills only)
 
-- **FHR-062/FHR-063 in progress:** local document-scope backup/restore drill completed (pg_dump of document tables + storage tar archive/restore to `/tmp/mh-doc-backup-drill` / `/tmp/mh-doc-restore-drill`). Full scheduled/encrypted/versioned/off-host automation, clean full-DB restore, coordinated DR, and deployment-integrated integrity verification remain required. **M7 exit not met; no real family records.**
-
-## Verified evidence (workspace/local)
-
-- **BE (`MEDICAL_HUB_NJ_BE`, `AUTH_DISABLED=true`):** build/contract/migrate PASS, integration **14/14 PASS** (local). Remote CI **success** run `43578949040` (commit `c86981c`).
-- **Document service (`MEDICAL_HUB_DOCUMENT_SERVICE`, `AUTH_DISABLED=true`):** build/contract/migrate PASS (006), integration **4/4 PASS** (flow, negative security, signed+Range, enforced authz denial/allow). Remote CI **success** run `43578395301`.
-- **FE (`MEDICAL_HUB_RE_FE`):** build PASS (including refinement). Remote CI **success** run `43578395931` (commit `3ae648a`); refinement `edb0209` pushed.
-- **Contracts (`MEDICAL_HUB_API_CONTRACTS`):** canonical validation PASS (64+9). Remote CI **success** run `43578395075`.
-- **Docs (`MEDICAL_HUB_DOCS`):** roadmap/tasks/milestones/state reconciled. Remote CI **success** run `43578392083`.
+- **FHR-062/FHR-063 in progress:** local document-scope backup/restore drill completed (pg_dump of document tables + storage archive/restore). Full scheduled/encrypted/versioned/off-host automation, clean full-DB restore, coordinated DR, and deployment-integrated integrity verification remain required. **M7 exit not met; no real family records.**
 
 ## Next recommended actions
 
-1. **Close FHR-052 evidence gap:** run and record supported mobile-browser **HTTPS/device** multipage capture→PDF acceptance (camera permission prompt, capture/sequencing/reorder/retake, quality warnings, single-PDF assembly, upload/retry) in a trusted HTTPS environment on real devices/browsers.
-2. **Deploy/operational E2E:** provision/configure target environment and credentials, deploy services (BE/doc-service/FE/DB/storage) per deploy scaffolding, run end-to-end operational verification, and record evidence.
-3. **M5 gate:** mark closed only when (1) and (2) evidence and runtime authz posture decisions are documented/accepted.
+1. **FHR-052:** capture and record supported mobile-browser **HTTPS/device** multipage capture→PDF acceptance evidence.
+2. **FHR-060 / gates:** execute and record desktop+mobile critical journey E2E in target/trusted environment (including mobile HTTPS path), triage/release blockers, and close M5/M6 gates with evidence.
+3. **Deploy/operational E2E:** provision target env/credentials, deploy per scaffolds, run operational verification, and document runtime auth posture.
 4. **M7:** implement full automated encrypted/versioned/off-host backups, retention/logging, clean restores and coordinated DR drills, host/ingress/TLS/security hardening, and release gates before any real records.
 5. **Auth integration:** enable enforced auth/service-to-service validation in target runtime and extend negative isolation tests under enforcement.
 
 ## Risks / blockers
 
 - **No-auth runtime by directive:** not production-ready access control; enforcement requires enabled config and integrated auth/credentials.
-- **FHR-052:** device HTTPS acceptance evidence outstanding (environment constraint).
-- **Deploy/E2E:** target environment/credentials unavailable in workspace.
+- **FHR-052/FHR-060:** mobile HTTPS/device and target-environment E2E evidence outstanding.
 - **M7:** backup/restore/DR gates unmet — **no real family records before access-control, encryption and restore gates pass**.
+- Timeline document-event merge and document search in Clinical API are best-effort when document service is reachable/configured; local smoke without `DOCUMENT_SERVICE_URL` showed clinical merge only.
 - Remote access must remain private; do not expose internal services or router ports.

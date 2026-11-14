@@ -102,17 +102,17 @@ Task range: FHR-045–FHR-054 (10 tasks). **Tasks:** 9 done, 1 in progress, 0 ba
 
 ## M6 — Timeline, Search & User Experience
 
-Task range: FHR-055–FHR-061 (7 tasks).
+Task range: FHR-055–FHR-061 (7 tasks). **Tasks:** 6 done, 1 in progress, 0 backlog (local/workspace + remote CI evidence for pushed commits, 2026-11-14). **Exit gate:** pending.
 
-- [ ] [FHR-055 — Implement unified patient timeline API](roadmap/tasks/FHR-055.md)
-- [ ] [FHR-056 — Implement metadata and full-text search baseline](roadmap/tasks/FHR-056.md)
-- [ ] [FHR-057 — Build patient overview dashboard](roadmap/tasks/FHR-057.md)
-- [ ] [FHR-058 — Build unified medical timeline](roadmap/tasks/FHR-058.md)
-- [ ] [FHR-059 — Build case detail workspace](roadmap/tasks/FHR-059.md)
-- [ ] [FHR-060 — Conduct end-to-end workflow testing](roadmap/tasks/FHR-060.md)
-- [ ] [FHR-061 — Usability and accessibility pass](roadmap/tasks/FHR-061.md)
+- [x] [FHR-055 — Implement unified patient timeline API](roadmap/tasks/FHR-055.md) — unified patient timeline (clinical events + optional document merge when configured), event-date sorting, missing-date labeling, stable pagination, access-scoped; BE build/contract/tests PASS (17/17), E2E smoke PASS.
+- [x] [FHR-056 — Implement metadata and full-text search baseline](roadmap/tasks/FHR-056.md) — scoped metadata/notes search baseline across key entities with grant-aware filtering and optional document metadata merge; tests/build/contract PASS.
+- [x] [FHR-057 — Build patient overview dashboard](roadmap/tasks/FHR-057.md) — patient-scoped overview (summary, active cases, allergies, current meds, recent encounters/docs, timeline entry points) with explicit empty states; FE build PASS.
+- [x] [FHR-058 — Build unified medical timeline](roadmap/tasks/FHR-058.md) — chronological grouped timeline UI with filters, details/provenance hints, source navigation, missing-date labels, pagination; FE build PASS.
+- [x] [FHR-059 — Build case detail workspace](roadmap/tasks/FHR-059.md) — integrated case workspace (overview/notes, specialities/providers, encounter timeline, linked docs/clinical records, history) with empty/context states; FE build PASS.
+- [~] [FHR-060 — Conduct end-to-end workflow testing](roadmap/tasks/FHR-060.md) *(in progress — local API workflow E2E smoke PASS 2026-11-14: family/patient→case→encounter→upload→diagnosis/medication/investigation→timeline/search; BE 17/17, FE build PASS. Blocked on FHR-052 mobile HTTPS/device acceptance and target-environment/desktop+mobile critical journey evidence.)*
+- [x] [FHR-061 — Usability and accessibility pass](roadmap/tasks/FHR-061.md) — scoped pass (labels/keyboard-operable controls, focus/contrast via theme tokens, responsive layouts, loading/error/empty states, no critical defects observed in reviewed core flows); FE build PASS.
 
-**Exit gate:** Review all acceptance criteria, run phase-level end-to-end and security tests, confirm documentation/operational readiness, and record evidence in `PROJECT_STATE.md`.
+**Exit gate (pending):** M6 implementation substantially complete with local and pushed-commit CI/build/test evidence, but gate not fully closed pending FHR-060 completion (mobile/device HTTPS evidence tied to FHR-052 and target-environment desktop+mobile critical journey/release-blocker triage).
 
 ## M7 — Backup, Recovery & Production Hardening
 
