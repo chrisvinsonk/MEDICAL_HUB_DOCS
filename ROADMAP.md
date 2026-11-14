@@ -159,4 +159,4 @@
 | [FHR-083](roadmap/tasks/FHR-083.md) | Add medication schedule and reminders | `done` | medium | `MEDICAL_HUB_NJ_BE` | — |
 | [FHR-084](roadmap/tasks/FHR-084.md) | Add lab result trend visualisation | `done` | medium | `MEDICAL_HUB_NJ_BE` | — |
 | [FHR-085](roadmap/tasks/FHR-085.md) | Add insurance and claims records | `done` | medium | `MEDICAL_HUB_NJ_BE` | — |
-| [FHR-086](roadmap/tasks/FHR-086.md) | Evaluate FHIR export/import | `done` | low | `MEDICAL_HUB_API_CONTRACTS` | — |
+| [FHR-086](roadmap/tasks/FHR-086.md) | Evaluate FHIR export/import | `done` | low | `MEDICAL_HUB_NJ_BE` | — |

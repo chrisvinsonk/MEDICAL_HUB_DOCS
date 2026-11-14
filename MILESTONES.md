@@ -45,12 +45,12 @@ Task range: FHR-022–FHR-027 (6 tasks). **Tasks marked done in tracker:** 6/6. 
 
 - [x] [FHR-022 — Design identity and patient schema](roadmap/tasks/FHR-022.md) — migration/ERD implemented and executed in local PostgreSQL; schema-backed tests passed.
 - [x] [FHR-023 — Implement family workspace APIs](roadmap/tasks/FHR-023.md) — DB-backed family/membership APIs with admin-scoped management and integration coverage.
-- [x] [FHR-024 — Implement patient profile APIs](roadmap/tasks/FHR-024.md) — DB-backed patient profile/grant APIs with scoping, audit hooks, and integration coverage.
-- [x] [FHR-025 — Build family member management UI](roadmap/tasks/FHR-025.md) — responsive management UI integrated with M2 APIs; FE build passed.
-- [x] [FHR-026 — Model allergies and medical background](roadmap/tasks/FHR-026.md) — allergy/condition schema and APIs supporting required states/source/verification; tests passed.
-- [x] [FHR-027 — Test patient-level access isolation](roadmap/tasks/FHR-027.md) — automated negative isolation tests for implemented patient APIs passed.
+- [x] [FHR-024 — Implement patient profile APIs](roadmap/tasks/FHR-024.md) — DB-backed patient profile APIs (historical grant handling now removed); membership-based scoping, audit hooks, and integration coverage.
+- [x] [FHR-025 — Build family member management UI](roadmap/tasks/FHR-025.md) — responsive management UI integrated with APIs; FE build passed.
+- [x] [FHR-026 — Model allergies and medical background](roadmap/tasks/FHR-026.md) — **implemented historically; removed from current scope 2026-11-14** (owner decision: no allergies; access via external auth later). See task notes.
+- [x] [FHR-027 — Test patient-level access isolation](roadmap/tasks/FHR-027.md) — **historical grant-based isolation tests implemented; superseded 2026-11-14** by membership-based/external-auth-later model with updated integration coverage.
 
-**Exit gate (recorded for M2 scope, 2026-11-14):** Acceptance criteria verified at task/integration level in local dev environment (`medical-hub-postgres` on `localhost:55432`; `MEDICAL_HUB_NJ_BE` build/contract/migrate/tests 10/10 pass; `MEDICAL_HUB_RE_FE` build pass). Evidence recorded in `PROJECT_STATE.md` and task files. Full phase E2E/operational production readiness remains contingent on verified M0/M1 platform foundations (auth/session, canonical contracts/CI, deployment/ingress, backup/restore).
+**Exit gate (recorded for M2 scope, 2026-11-14):** Acceptance criteria verified at task/integration level in local dev environment. Evidence recorded in `PROJECT_STATE.md` and task files. 2026-11-14 scope change removed allergies and in-app access grants (DB tables/APIs/UI/contracts dropped); integration suite updated and passing (17/17). Full phase E2E/operational production readiness remains contingent on verified foundations and external auth integration.
 
 ## M3 — Clinical Taxonomy & Case Management
 
@@ -87,7 +87,7 @@ Task range: FHR-036–FHR-044 (9 tasks). **Tasks marked done in tracker:** 9/9. 
 
 Task range: FHR-045–FHR-054 (10 tasks). **Tasks:** 9 done, 1 in progress, 0 backlog (implementation + local/desktop/CI evidence recorded 2026-11-14; FHR-052 device acceptance pending). **Exit gate:** pending.
 
-- [x] [FHR-045 — Define document service boundary and storage contract](roadmap/tasks/FHR-045.md) — separate document service + OpenAPI boundary and canonical `MEDICAL_HUB_API_CONTRACTS` baseline.
+- [x] [FHR-045 — Define document service boundary and storage contract](roadmap/tasks/FHR-045.md) — separate document service + OpenAPI boundary and canonical `MEDICAL_HUB_NJ_BE` (contracts consolidated) baseline.
 - [x] [FHR-046 — Create document-service repository](roadmap/tasks/FHR-046.md) — independent service/repo, health/docs/config/scripts/tests, CI, deploy scaffolding, backup/restore scripts.
 - [x] [FHR-047 — Design document metadata and version schema](roadmap/tasks/FHR-047.md) — migration 006; immutable metadata/versions/links/events schema verified.
 - [x] [FHR-048 — Implement filesystem storage adapter](roadmap/tasks/FHR-048.md) — private storage, UUID keys, atomic writes, SHA-256, path safety.
@@ -163,7 +163,7 @@ Task range: FHR-082–FHR-086 (5 tasks). **Tasks:** 4 done, 0 in progress, 0 bac
 - [x] [FHR-083 — Add medication schedule and reminders](roadmap/tasks/FHR-083.md) — user-entered schedules with start/end, adherence notes, opt-in reminder preferences; explicitly distinguishes prescribed orders from user-confirmed active medication (no inference from old prescriptions).
 - [x] [FHR-084 — Add lab result trend visualisation](roadmap/tasks/FHR-084.md) — comparable numeric trends (same test/unit) with units/reference ranges/dates and source access; no diagnostic interpretation and no incompatible-unit/method mixing.
 - [x] [FHR-085 — Add insurance and claims records](roadmap/tasks/FHR-085.md) — access-controlled policies/coverage and claim/preauthorisation/bill/correspondence records linked to case/encounter/documents; sensitive identifiers masked in UI.
-- [x] [FHR-086 — Evaluate FHIR export/import](roadmap/tasks/FHR-086.md) — best-effort evaluation export/mapping for selected concepts (Patient, Condition, AllergyIntolerance, MedicationRequest, Observation, Encounter, DocumentReference) with documented limitations/unsupported fields; **no claim of full FHIR compliance**, import not implemented.
+- [x] [FHR-086 — Evaluate FHIR export/import](roadmap/tasks/FHR-086.md) — best-effort evaluation export/mapping for selected concepts (Patient, Condition, MedicationRequest, Observation, Encounter, DocumentReference) with documented limitations/unsupported fields; **no claim of full FHIR compliance**, import not implemented. (2026-11-14 scope update: AllergyIntolerance removed from in-scope export/mapping.)
 
-**Exit gate (revised for in-scope M10, 2026-11-14):** FHR-083–086 acceptance criteria implemented and verified in local dev environment (BE build/contract PASS, integration tests PASS, FE build PASS, API smoke PASS for schedules/adherence/lab trends/insurance/FHIR export). FHR-082 removed from scope (not part of gate). Full operational/production readiness remains subject to external prerequisites (FHR-052/060 device/target validation, enforced auth, target DR/pentest/sign-off) before real records.
+**Exit gate (revised for in-scope M10, 2026-11-14):** FHR-083–086 acceptance criteria implemented and verified in local dev environment (BE build/contract PASS, integration tests PASS 17/17, FE build PASS, contracts 76+9 PASS). FHR-082 and in-app allergies/access grants removed from scope (not part of gate). Full operational/production readiness remains subject to external prerequisites (FHR-052/060 device/target validation, external auth integration, target DR/pentest/sign-off) before real records.
 

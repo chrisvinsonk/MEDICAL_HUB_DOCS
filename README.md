@@ -77,7 +77,7 @@ Independent repositories are expected:
 - `MEDICAL_HUB_NJ_BE` — Express/AdonisJS backend inclusive of:
   - Clinical API (replaces `MEDICAL_HUB_CLINICAL_API` / `family-health-clinical-api`)
   - Document Service (formerly separate `MEDICAL_HUB_DOCUMENT_SERVICE`)
-  - API Contracts (formerly separate `MEDICAL_HUB_API_CONTRACTS`)
+  - API Contracts (formerly separate `MEDICAL_HUB_NJ_BE` (contracts consolidated))
 - `MEDICAL_HUB_AI_SERVICE` (post-MVP) — Python/FastAI service for OCR, embeddings, RAG
 - `MEDICAL_HUB_DOCS` (this repository)
 

@@ -43,7 +43,7 @@ Read in this order:
 6. `architecture/ARCHITECTURAL_CONSTRAINTS.md`
 7. Relevant service specification under `services/`
 8. Relevant data model section under `data/`
-9. `api/API_CONTRACT_STANDARDS.md` and actual contract files in `MEDICAL_HUB_API_CONTRACTS`
+9. `api/API_CONTRACT_STANDARDS.md` and actual contract files in `MEDICAL_HUB_NJ_BE` (contracts consolidated)
 10. `security/SECURITY_AND_PRIVACY.md`
 11. `testing/QUALITY_AND_ACCEPTANCE_STRATEGY.md` and relevant test scenarios
 12. All applicable ADRs referenced by the task.
@@ -92,7 +92,7 @@ Keep the plan proportional. For a one-line typo or isolated documentation correc
 
 When work crosses service boundaries:
 1. Identify producer and consumer repositories.
-2. Update or create the contract in `MEDICAL_HUB_API_CONTRACTS` first.
+2. Update or create the contract in `MEDICAL_HUB_NJ_BE` (contracts consolidated) first.
 3. Validate OpenAPI/JSON Schema.
 4. Agree compatibility/versioning and error semantics.
 5. Implement provider and consumer against the contract.
