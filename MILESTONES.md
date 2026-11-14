@@ -116,18 +116,18 @@ Task range: FHR-055–FHR-061 (7 tasks). **Tasks:** 6 done, 1 in progress, 0 bac
 
 ## M7 — Backup, Recovery & Production Hardening
 
-Task range: FHR-062–FHR-069 (8 tasks). **Tasks:** 0 done, 2 in progress, 6 backlog (local drill progress recorded 2026-11-14).
+Task range: FHR-062–FHR-069 (8 tasks). **Tasks:** 1 done, 7 in progress, 0 backlog (workspace implementation/scaffolding, local drills/checks, and documentation completed 2026-11-14; target-environment validation pending). **Exit gate:** not met.
 
-- [~] [FHR-062 — Implement PostgreSQL backup automation](roadmap/tasks/FHR-062.md) *(in progress — local pg_dump drill for document tables via Docker + backup/restore scripts added; full scheduled/encrypted/off-host automation and clean-DB restore demo pending)*
-- [~] [FHR-063 — Implement document backup automation](roadmap/tasks/FHR-063.md) *(in progress — local document bytes archive + restore drill and checksum-backed metadata/scripts available; Restic/equivalent encrypted versioned off-host automation/integrity verification pending)*
-- [ ] [FHR-064 — Implement coordinated recovery procedure](roadmap/tasks/FHR-064.md)
-- [ ] [FHR-065 — Perform security review and penetration-style tests](roadmap/tasks/FHR-065.md)
-- [ ] [FHR-066 — Configure host reliability](roadmap/tasks/FHR-066.md)
-- [ ] [FHR-067 — Create operational runbooks](roadmap/tasks/FHR-067.md)
-- [ ] [FHR-068 — Run family pilot with synthetic then approved records](roadmap/tasks/FHR-068.md)
-- [ ] [FHR-069 — MVP release gate and sign-off](roadmap/tasks/FHR-069.md)
+- [~] [FHR-062 — Implement PostgreSQL backup automation](roadmap/tasks/FHR-062.md) *(in progress — `MEDICAL_HUB_DEPLOYMENT` backup/restore scripts, compose/env scaffolding, and Restic wrapper added; docker-backed local DB backup/checksum drill and script/compose validation completed. Pending: scheduled runs, encrypted off-host config/execution, and clean-DB restore demonstration in target environment.)*
+- [~] [FHR-063 — Implement document backup automation](roadmap/tasks/FHR-063.md) *(in progress — document metadata+storage backup/restore/integrity scripts and Restic wrapper added; local archive+checksum drill completed. Pending: encrypted/versioned off-host automation and target-environment verified restore/checksum validation.)*
+- [~] [FHR-064 — Implement coordinated recovery procedure](roadmap/tasks/FHR-064.md) *(in progress — coordinated recovery script and recovery runbook added with ordering/consistency/RPO-RTO guidance; artifact-level local drills verified. Pending: full clean-environment restore reconstructing working app and document references.)*
+- [~] [FHR-065 — Perform security review and penetration-style tests](roadmap/tasks/FHR-065.md) *(in progress — security checklist and workspace review report retained with local automated/test and targeted inspection evidence. Pending: enforced-auth target validation, dependency/container scans, and independent/authenticated penetration testing; release cannot be certified "no unresolved critical/high findings" yet.)*
+- [~] [FHR-066 — Configure host reliability](roadmap/tasks/FHR-066.md) *(in progress — host reliability guide, launchd/systemd examples, disk/health check scripts, and compose restart/healthcheck policies added. Pending: target-host reboot/recovery and low-disk/service-failure alert validation.)*
+- [x] [FHR-067 — Create operational runbooks](roadmap/tasks/FHR-067.md) — operations and recovery runbooks created (start/stop, upgrade, backup/restore, lost device/revoke user/rotate secrets, disk full, DB unavailable, document recovery) with pilot/release templates and script references.
+- [~] [FHR-068 — Run family pilot with synthetic then approved records](roadmap/tasks/FHR-068.md) *(in progress — synthetic-first pilot plan/evidence framework prepared. Blocked pending security/backup/restore/reliability gates and target readiness; no approved real-record onboarding before gates pass.)*
+- [~] [FHR-069 — MVP release gate and sign-off](roadmap/tasks/FHR-069.md) *(in progress — release sign-off template and consolidated evidence inputs prepared. Blocked: critical gates not passed, no production sign-off/tag/rollback closure.)*
 
-**Exit gate:** Review all acceptance criteria, run phase-level end-to-end and security tests, confirm documentation/operational readiness, and record evidence in `PROJECT_STATE.md`. **Status:** not met; no real family records before access-control, encryption and restore gates pass.
+**Exit gate (not met):** M7 implementation artifacts and local validation progressed significantly, but release gates remain open (enforced auth/target security validation, scheduled+encrypted+off-host backups, clean/DR restore evidence, host reliability validation, pilot, and formal sign-off). **No real patient/family records** before access-control, encryption, and restore gates pass.
 
 ## M8 — Document Intelligence (Post-MVP)
 
