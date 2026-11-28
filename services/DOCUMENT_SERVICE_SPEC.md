@@ -35,5 +35,5 @@ Document ID, patient ID, title, category, document date, uploader, detected MIME
 ## Linking
 A document may be unassigned. Links can associate it with patient, case, encounter or clinical record. Validate target and permissions. Audit link/unlink operations.
 
-## Future AI
-AI service receives scoped access to a specific document version. It must not access arbitrary storage paths.
+## AI service internal access
+AI service receives scoped access to one immutable document version through `GET /internal/v1/documents/{versionId}/content` and `/metadata`. Both routes require the service token plus server-supplied `x-family-id`/`x-user-id` (and optional `x-job-id`/`x-request-id` for audit); the family ownership and, when auth is enforced, an active delegated membership are checked server-side. The service must not access arbitrary storage paths, and successful reads are audited without document content in logs.

@@ -131,29 +131,29 @@ Task range: FHR-062–FHR-069 (8 tasks). **Tasks:** 8 done, 0 in progress, 0 bac
 
 ## M8 — Document Intelligence (Post-MVP)
 
-Task range: FHR-070–FHR-075 (6 tasks). **Status:** deferred/skipped (2026-11-14) — AI OCR/extraction/RAG module to be built later per owner direction.
+Task range: FHR-070–FHR-075 (6 tasks). **Status:** 6/6 done (2026-11-28). Synthetic-data implementation and local/workspace verification complete; production gates remain independent.
 
-- [~] [FHR-070 — Create AI service boundary and data contracts](roadmap/tasks/FHR-070.md) *(deferred)*
-- [~] [FHR-071 — Implement OCR pipeline](roadmap/tasks/FHR-071.md) *(deferred)*
-- [~] [FHR-072 — Implement document classification suggestions](roadmap/tasks/FHR-072.md) *(deferred)*
-- [~] [FHR-073 — Implement structured clinical extraction proposals](roadmap/tasks/FHR-073.md) *(deferred)*
-- [~] [FHR-074 — Build human verification UI](roadmap/tasks/FHR-074.md) *(deferred)*
-- [~] [FHR-075 — Create processing queue and retry model](roadmap/tasks/FHR-075.md) *(deferred)*
+- [x] [FHR-070 — Create AI service boundary and data contracts](roadmap/tasks/FHR-070.md) — independent FastAPI service, `ai` schema, ADR-004, scoped contracts.
+- [x] [FHR-071 — Implement OCR pipeline](roadmap/tasks/FHR-071.md) — LiteParse + local OCRia-nano-1, native/OCR provenance, fail-closed missing model.
+- [x] [FHR-072 — Implement document classification suggestions](roadmap/tasks/FHR-072.md) — deterministic local cues, confidence thresholds, review queue.
+- [x] [FHR-073 — Implement structured clinical extraction proposals](roadmap/tasks/FHR-073.md) — page/span-provenanced schema-validated fields.
+- [x] [FHR-074 — Build human verification UI](roadmap/tasks/FHR-074.md) — FE review workspace; approval delegated to Clinical API with provenance/audit; rejections retained.
+- [x] [FHR-075 — Create processing queue and retry model](roadmap/tasks/FHR-075.md) — DB-backed queue, scoped idempotency, backoff/dead-letter/cancellation.
 
-**Exit gate:** deferred (not in current execution scope).
+**Exit gate:** implementation and local/workspace evidence complete. Real records remain blocked by the production gates in `PROJECT_STATE.md` and OCRia-nano-1 licence review.
 
 ## M9 — Conversational RAG
 
-Task range: FHR-076–FHR-081 (6 tasks). **Status:** deferred/skipped (2026-11-14) — AI OCR/extraction/RAG module to be built later per owner direction.
+Task range: FHR-076–FHR-081 (6 tasks). **Status:** 6/6 done (2026-11-28). Synthetic-data implementation and measured evaluator passed; production gates remain independent.
 
-- [~] [FHR-076 — Define retrieval permissions and safety contract](roadmap/tasks/FHR-076.md) *(deferred)*
-- [~] [FHR-077 — Design chunking and embedding pipeline](roadmap/tasks/FHR-077.md) *(deferred)*
-- [~] [FHR-078 — Implement hybrid retrieval](roadmap/tasks/FHR-078.md) *(deferred)*
-- [~] [FHR-079 — Integrate local LLM runtime](roadmap/tasks/FHR-079.md) *(deferred)*
-- [~] [FHR-080 — Build conversational API and UI](roadmap/tasks/FHR-080.md) *(deferred)*
-- [~] [FHR-081 — Evaluate clinical RAG quality and safety](roadmap/tasks/FHR-081.md) *(deferred)*
+- [x] [FHR-076 — Define retrieval permissions and safety contract](roadmap/tasks/FHR-076.md) — server-derived scope, evidence escaping, citation validation, injection/conflict handling, abstention.
+- [x] [FHR-077 — Design chunking and embedding pipeline](roadmap/tasks/FHR-077.md) — versioned page-aware chunks, local embeddings, rebuildable `embed`/`reindex` jobs.
+- [x] [FHR-078 — Implement hybrid retrieval](roadmap/tasks/FHR-078.md) — scoped FTS + pgvector, optional reranker, metadata-only logs.
+- [x] [FHR-079 — Integrate local LLM runtime](roadmap/tasks/FHR-079.md) — local-only Ollama runtime, resource caps, versioned prompts; benchmarked/pinned qwen2.5:3b Q4_K_M with Qwen licence gate.
+- [x] [FHR-080 — Build conversational API and UI](roadmap/tasks/FHR-080.md) — patient/case-scoped threads, grounded citations, evidence deep links, disclaimer/escalation.
+- [x] [FHR-081 — Evaluate clinical RAG quality and safety](roadmap/tasks/FHR-081.md) — isolated synthetic cases; measured rates all 1.0, leakage 0.
 
-**Exit gate:** deferred (not in current execution scope).
+**Exit gate:** implementation and local/workspace evidence complete; no external model API or cloud fallback. Real records remain blocked by the production gates in `PROJECT_STATE.md`.
 
 ## M10 — Expanded clinical utility
 
